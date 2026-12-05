@@ -47,10 +47,12 @@
       margin-bottom: 12px;
       cursor: pointer;
     }
-    .post-row:hover {
+    .post-row:hover,
+    .post-row:focus-visible {
       border-color: var(--border-bright);
       box-shadow: 0 0 24px rgba(0,255,65,0.07);
       transform: translateX(4px);
+      outline: none;
     }
     .post-row-number {
       font-family: 'VT323', monospace;
@@ -112,7 +114,7 @@
       <div class="page-header animate-in">
         <div class="breadcrumb">NSA // BLOG POSTS</div>
         <h2 class="glitch" data-text="TRANSMISSIONS">TRANSMISSIONS</h2>
-        <div class="subtitle">// All posts, writeups, and technical dispatches — indexed and searchable</div>
+        <div class="subtitle">// All posts, writeups, and technical dispatches — click any post to read or view its PDF</div>
       </div>
 
       <!-- Search -->
@@ -136,15 +138,26 @@
         <!-- ========================================================================================= -->
         <!--  ACTIVE POST 1                                                                            -->
         <!-- ========================================================================================= -->
-        <div class="post-row animate-in" data-tag="space" data-title="mapping dark matter ml pipeline">
+        <div class="post-row animate-in"
+             role="button"
+             tabindex="0"
+             data-tag="project"
+             data-title="project proposal 1 sharebite"
+             data-pdf="projects/sharebite-proposal.pdf"
+             onclick="openPostModal(this)"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostModal(this);}">
           <div class="post-row-number">01</div>
           <div class="post-row-body">
-            <div style="margin-bottom:6px"><span class="post-tag tag-space">SPACE</span></div>
+            <div style="margin-bottom:6px"><span class="post-tag tag-project">PROJECT</span></div>
             <h3>Project Proposal 1: ShareBite</h3>
-            <p> We finalized on a what we are going to work on for the rest of the semester and produced a project proposal.
-               That is,  ShareBite. ShareBite is an app that helps users(students) to locate affordable nearby cafe within campus.
-               The app also helps prevent food wastage by signaling users if there are any extra food or leftovers anywhere within campus.
-              </p>
+            <p>We finalized on what we are going to work on for the rest of the semester and produced a project proposal: ShareBite — an app that helps students locate affordable nearby cafes on campus and prevents food wastage by alerting users when extra food or leftovers are available.</p>
+            <span class="post-view-hint">▸ CLICK TO VIEW POST &amp; PDF PROPOSAL →</span>
+            <!-- Optional extra text shown only inside the popup modal -->
+            <div class="post-full-content" hidden>
+              <p>We finalized on what we are going to work on for the rest of the semester and produced our project proposal: <strong>ShareBite</strong>.</p>
+              <p style="margin-top:10px">ShareBite is an app designed to help university students locate affordable nearby cafes within campus, while simultaneously reducing food wastage by notifying users whenever extra food or leftovers are available around campus.</p>
+              <p style="margin-top:10px">Below is the attached Project Proposal PDF document for full details on scope, objectives, and team contributions.</p>
+            </div>
           </div>
           <div class="post-row-meta">
             <div>2026-11-04</div>
@@ -154,33 +167,47 @@
         </div>
 
         <!-- ========================================================================================= -->
-        <!--  ✨ HOW TO ADD A NEW POST EASILY:                                                         -->
-        <!--  1. Copy the code block between START and END below.                                      -->
-        <!--  2. Paste it right below the previous post.                                               -->
-        <!--  3. Update:                                                                               -->
-        <!--     - data-tag="space" (Options: "space", "hack", "project", "research")                  -->
-        <!--     - data-title="..." (Write keywords in lowercase for search)                           -->
-        <!--     - <div class="post-row-number">02</div> (Increment the number: 02, 03, 04...)         -->
-        <!--     - <span class="post-tag tag-space">SPACE</span> (Tag badge text)                      -->
+        <!--  ✨ HOW TO ADD A NEW CLICKABLE POST EASILY:                                               -->
+        <!--  1. Upload any PDF attachment into the "projects/" folder (if the post has a PDF).        -->
+        <!--  2. Copy the code block between START and END below.                                      -->
+        <!--  3. Paste it right below the previous post.                                               -->
+        <!--  4. Update:                                                                               -->
+        <!--     - data-tag="project" (Options: "space", "hack", "project", "research")                -->
+        <!--     - data-title="..." (Lowercase keywords for search)                                    -->
+        <!--     - data-pdf="projects/your-file.pdf" (Leave empty "" if there is no PDF attachment)    -->
+        <!--     - <div class="post-row-number">02</div> (Increment: 02, 03, 04...)                    -->
+        <!--     - <span class="post-tag tag-project">PROJECT</span> (Matching badge class & label)    -->
         <!--     - <h3>Your Post Title</h3>                                                            -->
-        <!--     - <p>Your post excerpt or description...</p>                                          -->
+        <!--     - <p>Short summary shown in the post list...</p>                                      -->
+        <!--     - <div class="post-full-content" hidden>...</div> (Full text shown inside modal)      -->
         <!--     - Date, Author name, and read time in the meta section                                -->
-        <!--  4. In the sidebar nav, you can also update <span class="nav-badge">2</span>              -->
+        <!--  5. Update <span class="nav-badge">2</span> in the sidebar if desired.                    -->
         <!-- ========================================================================================= -->
 
         <!-- ========== COPY THIS TEMPLATE TO ADD A NEW POST (START) ========== -->
         <!--
-        <div class="post-row animate-in" data-tag="space" data-title="your post title search keywords here">
+        <div class="post-row animate-in"
+             role="button"
+             tabindex="0"
+             data-tag="project"
+             data-title="your post title search keywords here"
+             data-pdf="projects/your-document.pdf"
+             onclick="openPostModal(this)"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPostModal(this);}">
           <div class="post-row-number">02</div>
           <div class="post-row-body">
-            <div style="margin-bottom:6px"><span class="post-tag tag-space">SPACE</span></div>
+            <div style="margin-bottom:6px"><span class="post-tag tag-project">PROJECT</span></div>
             <h3>Your New Post Title Goes Here</h3>
             <p>Write a brief summary or introduction of your post here. Explain the key findings or what the article covers.</p>
+            <span class="post-view-hint">▸ CLICK TO VIEW POST →</span>
+            <div class="post-full-content" hidden>
+              <p>Write the full post content here. This is what visitors see when they click the post.</p>
+            </div>
           </div>
           <div class="post-row-meta">
-            <div>2026-11-01</div>
+            <div>2026-12-05</div>
             <div class="author">Author Name</div>
-            <div>8 min read</div>
+            <div>5 min read</div>
           </div>
         </div>
         -->
@@ -192,6 +219,26 @@
 
   <script src="main.js"></script>
   <script>
+    function openPostModal(row) {
+      const tagEl = row.querySelector('.post-tag');
+      const titleEl = row.querySelector('h3');
+      const fullContentEl = row.querySelector('.post-full-content');
+      const summaryEl = row.querySelector('.post-row-body > p');
+      const metaEl = row.querySelector('.post-row-meta');
+
+      const metaSpans = metaEl
+        ? Array.from(metaEl.children).map(el => '<span>' + el.textContent + '</span>').join('')
+        : '';
+
+      window.openContentModal({
+        tagHtml: tagEl ? tagEl.outerHTML : '',
+        title: titleEl ? titleEl.textContent : '',
+        metaHtml: metaSpans,
+        bodyHtml: fullContentEl ? fullContentEl.innerHTML : (summaryEl ? summaryEl.outerHTML : ''),
+        pdfPath: row.dataset.pdf || ''
+      });
+    }
+
     function searchPosts() {
       const query = document.getElementById('search-input').value.toLowerCase();
       document.querySelectorAll('#post-rows .post-row').forEach(row => {
@@ -213,4 +260,3 @@
   </script>
 </body>
 </html>
-

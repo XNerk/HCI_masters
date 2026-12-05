@@ -159,4 +159,119 @@
   document.querySelectorAll(".post-card, .member-card, .project-item, .stat-card").forEach((el) => {
     fadeObserver.observe(el);
   });
+
+  // ── SHARED POST & PROJECT DOCUMENT MODAL ─
+  let modalEl = null;
+
+  function ensureDocModal() {
+    if (modalEl) return modalEl;
+
+    modalEl = document.createElement("div");
+    modalEl.id = "doc-modal";
+    modalEl.className = "doc-modal";
+    modalEl.setAttribute("role", "dialog");
+    modalEl.setAttribute("aria-modal", "true");
+    modalEl.innerHTML =
+      '<div class="doc-modal-backdrop"></div>' +
+      '<div class="doc-modal-window">' +
+        '<div class="doc-modal-header">' +
+          '<div>' +
+            '<div id="doc-modal-tag"></div>' +
+            '<h3 id="doc-modal-title" class="doc-modal-title"></h3>' +
+            '<div id="doc-modal-meta" class="doc-modal-meta"></div>' +
+          '</div>' +
+          '<button type="button" id="doc-modal-close" class="doc-modal-close">[ ✕ CLOSE ]</button>' +
+        '</div>' +
+        '<div class="doc-modal-body">' +
+          '<div id="doc-modal-text" class="doc-modal-text"></div>' +
+          '<div id="doc-pdf-section" class="doc-pdf-section" style="display:none">' +
+            '<div class="doc-pdf-toolbar">' +
+              '<span id="doc-pdf-label">📄 DOCUMENT</span>' +
+              '<div class="doc-pdf-actions">' +
+                '<a id="doc-pdf-open" class="doc-pdf-btn" href="#" target="_blank" rel="noopener">↗ OPEN NEW TAB</a>' +
+                '<a id="doc-pdf-download" class="doc-pdf-btn" href="#" download>⬇ DOWNLOAD PDF</a>' +
+              '</div>' +
+            '</div>' +
+            '<iframe id="doc-pdf-frame" class="doc-pdf-frame" title="PDF Document Viewer"></iframe>' +
+            '<div id="doc-pdf-notice" class="doc-pdf-notice"></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modalEl);
+
+    modalEl.querySelector(".doc-modal-backdrop").addEventListener("click", closeContentModal);
+    modalEl.querySelector("#doc-modal-close").addEventListener("click", closeContentModal);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modalEl.classList.contains("open")) {
+        closeContentModal();
+      }
+    });
+
+    return modalEl;
+  }
+
+  function closeContentModal() {
+    if (!modalEl) return;
+    modalEl.classList.remove("open");
+    document.body.style.overflow = "";
+    const frame = modalEl.querySelector("#doc-pdf-frame");
+    if (frame) frame.src = "about:blank";
+  }
+
+  async function loadPdfIntoModal(modal, pdfPath) {
+    const pdfSection = modal.querySelector("#doc-pdf-section");
+    const pdfLabel = modal.querySelector("#doc-pdf-label");
+    const openLink = modal.querySelector("#doc-pdf-open");
+    const downloadLink = modal.querySelector("#doc-pdf-download");
+    const frame = modal.querySelector("#doc-pdf-frame");
+    const notice = modal.querySelector("#doc-pdf-notice");
+
+    if (!pdfPath) {
+      pdfSection.style.display = "none";
+      frame.src = "about:blank";
+      return;
+    }
+
+    pdfSection.style.display = "block";
+    pdfLabel.textContent = "📄 DOCUMENT: " + pdfPath;
+    openLink.href = pdfPath;
+    downloadLink.href = pdfPath;
+    notice.style.display = "none";
+    frame.style.display = "block";
+
+    // On HTTP/HTTPS (like GitHub Pages), verify the file exists before loading iframe
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      try {
+        const res = await fetch(pdfPath, { method: "HEAD" });
+        if (!res.ok) {
+          frame.style.display = "none";
+          frame.src = "about:blank";
+          notice.style.display = "block";
+          notice.innerHTML =
+            "<strong>// DOCUMENT NOT UPLOADED YET</strong><br />" +
+            "Upload your PDF file to <code>" + pdfPath + "</code> in your GitHub repository to view it directly here.";
+          return;
+        }
+      } catch (err) {
+        // Fallback to loading iframe directly if HEAD check fails
+      }
+    }
+
+    frame.src = pdfPath + "#view=FitH";
+  }
+
+  window.openContentModal = function (opts) {
+    const modal = ensureDocModal();
+    modal.querySelector("#doc-modal-tag").innerHTML = opts.tagHtml || "";
+    modal.querySelector("#doc-modal-title").textContent = opts.title || "";
+    modal.querySelector("#doc-modal-meta").innerHTML = opts.metaHtml || "";
+    modal.querySelector("#doc-modal-text").innerHTML = opts.bodyHtml || "";
+
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    loadPdfIntoModal(modal, opts.pdfPath || "");
+  };
+
+  window.closeContentModal = closeContentModal;
 })();

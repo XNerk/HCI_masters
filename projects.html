@@ -61,51 +61,59 @@
         <!-- ========================================================================================= -->
         <!--  ACTIVE PROJECT 1                                                                         -->
         <!-- ========================================================================================= -->
-        <div class="project-item" data-status="complete">
+        <div class="project-item" data-status="complete" data-pdf="projects/sharebite-proposal.pdf">
           <div>
             <h3>Project Proposal 1: ShareBite</h3>
-            <p>We finalized on a what we are going to work on for the rest of the semester and produced a project proposal.
-               That is,  ShareBite. ShareBite is an app that helps users(students) to locate affordable nearby cafe within campus.
+            <p>We finalized on what we are going to work on for the rest of the semester and produced a project proposal.
+               That is, ShareBite. ShareBite is an app that helps users (students) to locate affordable nearby cafes within campus.
                The app also helps prevent food wastage by signaling users if there are any extra food or leftovers anywhere within campus.
-              </p>
+            </p>
             <div class="project-meta">
-              <span>📅 COMPLETED: 2026-11-3</span>
+              <span>📅 COMPLETED: 2026-11-03</span>
               <span>👤 LEAD: Tinesh</span>
               <span>👤 Major contributions: Dominic, Zuhairi, Yan Cheng, Damia</span>
               <span>🏷️ Project ideation</span>
             </div>
             <div class="progress-bar" style="margin-top:14px"><div class="progress-fill" style="width:100%"></div></div>
+            <button type="button" class="project-doc-btn" onclick="openProjectModal(this.closest('.project-item'))">
+              📄 VIEW PROPOSAL PDF →
+            </button>
           </div>
           <div><span class="project-status status-complete">COMPLETE</span></div>
         </div>
 
         <!-- ========================================================================================= -->
         <!--  ✨ HOW TO ADD A NEW PROJECT EASILY:                                                      -->
-        <!--  1. Copy the code block between START and END below.                                      -->
-        <!--  2. Paste it right below the previous project.                                            -->
-        <!--  3. Update:                                                                               -->
+        <!--  1. Upload any PDF document into the "projects/" folder (e.g. projects/your-doc.pdf).     -->
+        <!--  2. Copy the code block between START and END below.                                      -->
+        <!--  3. Paste it right below the previous project.                                            -->
+        <!--  4. Update:                                                                               -->
         <!--     - data-status="..." (Options: "complete", "active", "archive")                        -->
+        <!--     - data-pdf="projects/your-doc.pdf" (Remove button if no PDF yet)                      -->
         <!--     - <h3>PROJECT NAME</h3>                                                               -->
         <!--     - <p>Project description and scope...</p>                                             -->
         <!--     - Date, Lead member name, and tags                                                    -->
         <!--     - Progress bar width: style="width:100%" (or 50%, 75%, etc.)                          -->
         <!--     - Status badge: <span class="project-status status-complete">COMPLETE</span>          -->
         <!--       (Options: status-complete, status-active, status-archive)                           -->
-        <!--  4. In the sidebar nav, you can also update <span class="nav-badge">2</span>              -->
+        <!--  5. Update <span class="nav-badge">2</span> in the sidebar if desired.                    -->
         <!-- ========================================================================================= -->
 
         <!-- ========== COPY THIS TEMPLATE TO ADD A NEW PROJECT (START) ========== -->
         <!--
-        <div class="project-item" data-status="complete">
+        <div class="project-item" data-status="complete" data-pdf="projects/your-document.pdf">
           <div>
             <h3>PROJECT TITLE HERE</h3>
             <p>Describe your project here. Include what technology was used, the main objectives, and the milestones achieved.</p>
             <div class="project-meta">
-              <span>📅 COMPLETED: 2026-11-01</span>
+              <span>📅 COMPLETED: 2026-12-05</span>
               <span>👤 LEAD: Lead Name</span>
               <span>🏷️ PYTHON, NETWORKS, HARDWARE</span>
             </div>
             <div class="progress-bar" style="margin-top:14px"><div class="progress-fill" style="width:100%"></div></div>
+            <button type="button" class="project-doc-btn" onclick="openProjectModal(this.closest('.project-item'))">
+              📄 VIEW DOCUMENT PDF →
+            </button>
           </div>
           <div><span class="project-status status-complete">COMPLETE</span></div>
         </div>
@@ -118,6 +126,21 @@
 
   <script src="main.js"></script>
   <script>
+    function openProjectModal(item) {
+      const statusEl = item.querySelector('.project-status');
+      const titleEl = item.querySelector('h3');
+      const descEl = item.querySelector('p');
+      const metaEl = item.querySelector('.project-meta');
+
+      window.openContentModal({
+        tagHtml: statusEl ? statusEl.outerHTML : '',
+        title: titleEl ? titleEl.textContent : '',
+        metaHtml: metaEl ? metaEl.innerHTML : '',
+        bodyHtml: descEl ? descEl.outerHTML : '',
+        pdfPath: item.dataset.pdf || ''
+      });
+    }
+
     function filterProjects(status) {
       document.querySelectorAll('#project-list .project-item').forEach(item => {
         if (status === 'all' || item.dataset.status === status) {
@@ -141,4 +164,3 @@
   </script>
 </body>
 </html>
-
